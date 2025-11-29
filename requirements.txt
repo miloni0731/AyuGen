@@ -1,0 +1,50 @@
+# --- Core ---
+streamlit
+pandas
+numpy
+python-dateutil
+regex
+
+# --- Visualization ---
+matplotlib
+seaborn
+
+# --- ML Models ---
+scikit-learn
+xgboost
+lightgbm
+catboost
+boruta
+shap
+
+# --- Deep Learning ---
+tensorflow
+# protobuf constraint removed to avoid conflicts with newer TF/Python 3.12
+protobuf
+
+# --- Feature Engineering & Utils ---
+joblib
+tqdm
+requests
+scipy
+# statistics removed (it is built-in to Python 3.12)
+
+# --- Genomics / VCF Parsing ---
+PyVCF3
+# pysam removed (Does not work on Windows without complex compilers)
+
+# --- Annotation & Text Processing ---
+python-dotenv
+pyyaml
+
+# --- Agent Framework / LLM ---
+langchain
+google-generativeai
+sentence-transformers
+faiss-cpu
+
+# --- File Handling & CSV Processing ---
+openpyxl
+
+# --- Fast API Dependencies ---
+pydantic
