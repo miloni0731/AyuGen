@@ -4,8 +4,6 @@
 
 An Agentic AI Platform that transforms genetic variant annotation from a manual, hours-long process into an automated workflow completed in seconds.
 
-[![Demo Video](https://img.shields.io/badge/Demo-Video-blue)](https://drive.google.com/drive/folders/1xKtHmvhOLFaHngd0XP9OpW-5OM5mU6Js?usp=sharing)
-
 ---
 
 ## 🎯 Problem Statement
@@ -55,6 +53,55 @@ AyuGen is a sophisticated multi-agent AI system that autonomously manages the en
 
 ---
 
+## 🏗️ Project Architecture
+
+```
+AyuGen/
+│
+├── app.py                          # Streamlit UI entry point
+│
+├── ayugen/                         # Core package
+│   ├── agents/                     # AI Agent implementations
+│   │   ├── orchestrator_agent.py   # Workflow coordinator
+│   │   ├── annotation_agent.py     # Variant annotation
+│   │   ├── validator_agent.py      # Data validation
+│   │   ├── synthesizer_agent.py    # Result synthesis
+│   │   └── prediction_agent.py     # (Optional) ML predictions
+│   │
+│   ├── parsers/                    # Data parsing utilities
+│   │   └── dbnsfp_parser.py        # dbNSFP format parser
+│   │
+│   ├── annotators/                 # Annotation tools
+│   │   ├── dbnsfp_annotator.py     # dbNSFP integration
+│   │   └── search_dbNSFP49a.class  # Java annotation tool
+│   │
+│   ├── preprocessing/              # Data preprocessing
+│   │   └── delimiter_preprocessing.py
+│   │
+│   └── models/                     # (Optional) ML models
+│       └── artifacts/
+│
+├── data/                           # Data directory
+│   ├── dbnsfp/                     # dbNSFP database
+│   │   ├── search_dbNSFP49a.class
+│   │   └── dbNSFP4.9a.txt          # Main database file
+│   │
+│   ├── uploads/                    # User-uploaded files
+│   ├── work/                       # Processing workspace
+│   │   └── run_YYYYMMDD_HHMMSS/    # Timestamped run folders
+│   │
+│   └── outputs/                    # Final results
+│       ├── ml_ready_output.csv
+│       └── dbnsfp_annotated_variants.tsv
+│
+├── .streamlit/
+│   └── secrets.toml                # API keys and configuration
+│
+└── requirements.txt                # Python dependencies
+```
+
+---
+
 ## ✨ Key Features
 
 - **End-to-End Automation**: Complete workflow management from data input to clinical report
@@ -77,7 +124,121 @@ AyuGen is a sophisticated multi-agent AI system that autonomously manages the en
 - **XAI** - Explainable AI for interpretability
 - **PyVCF** - VCF file parsing and manipulation
 - **NCBI APIs** - Genomic database integration
+- **dbNSFP** - Database for non-synonymous SNP functional predictions
 - **Cloud Infrastructure** - Scalable deployment
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.8+
+- Java Runtime Environment (JRE) for dbNSFP annotation
+- Hugging Face API token
+- Anthropic API key (optional, for Claude agents)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/ayugen.git
+
+# Navigate to project directory
+cd ayugen
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### Configuration
+
+Create `.streamlit/secrets.toml` with your API credentials:
+
+```toml
+# Hugging Face Configuration
+HF_TOKEN = "hf_xxxxxxxxxxxxxxxxxxx"
+HF_MODEL = "Falconsai/text_summarization"
+HF_TASK = "summarization"
+
+# Optional: Anthropic API Key for Claude agents
+ANTHROPIC_API_KEY = "your_anthropic_key_here"
+```
+
+**Note**: Replace `hf_xxxxxxxxxxxxxxxxxxx` with your actual Hugging Face API token from [https://huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)
+
+### Database Setup
+
+Download dbNSFP4.9a from [dbNSFP website](https://sites.google.com/site/jpopgen/dbNSFP) and place in `data/dbnsfp/`
+
+### Usage
+
+```bash
+# Run the application
+streamlit run app.py
+```
+
+Upload your VCF file through the interface and let AyuGen's autonomous agents handle the annotation workflow.
+
+---
+
+## 📖 Workflow
+
+### Basic Analysis Pipeline
+
+1. **Upload Variant File**: Upload VCF, CSV, or TSV file containing variants
+2. **Select Analysis Mode**: Choose annotation, validation, or full pipeline
+3. **Configure Options**: Set parameters for each agent
+4. **Run Analysis**: Execute the workflow
+5. **Download Results**: Export annotated variants and reports
+
+### Agent Capabilities
+
+#### 🎯 Orchestrator Agent
+- Coordinates multi-agent workflows
+- Manages data flow between agents
+- Handles error recovery and retries
+
+#### 📝 Annotation Agent
+- Integrates with dbNSFP database
+- Annotates variants with functional predictions
+- Supports batch processing
+
+#### ✅ Validator Agent
+- Validates input file formats
+- Checks genomic coordinate integrity
+- Identifies data quality issues
+
+#### 🔬 Synthesizer Agent
+- Generates human-readable reports
+- Summarizes key findings
+- Provides clinical interpretations
+
+---
+
+## 📊 Output Files
+
+### Annotation Output
+- `dbnsfp_annotated_variants.tsv`: Full annotation results
+- `ml_ready_output.csv`: Feature-engineered dataset for ML
+
+### Reports
+- `validation_report.txt`: Data quality summary
+- `synthesis_report.md`: Analysis interpretation
+
+### Work Directory Structure
+```
+data/work/run_20240223_123456/
+├── input_variants.vcf
+├── preprocessed.csv
+├── annotated.tsv
+├── validated.json
+└── final_report.pdf
+```
 
 ---
 
@@ -111,36 +272,6 @@ AyuGen is a sophisticated multi-agent AI system that autonomously manages the en
 - Recurring, predictable revenue model
 - Highly scalable with strong margins
 - High switching costs ensure customer retention
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-```bash
-Python 3.8+
-pip or conda package manager
-```
-
-### Installation
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/ayugen.git
-
-# Navigate to project directory
-cd ayugen
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### Usage
-```bash
-# Run the application
-streamlit run app.py
-```
-
-Upload your VCF file through the interface and let AyuGen's autonomous agents handle the annotation workflow.
 
 ---
 
@@ -186,21 +317,22 @@ Our solution embodies the core principles of Agentic AI:
 
 ---
 
-## 📹 Demo
+## 🧪 Testing
 
-Watch our demo video: [AyuGen Demo](https://drive.google.com/drive/folders/1xKtHmvhOLFaHngd0XP9OpW-5OM5mU6Js?usp=sharing)
-
----
-
-## 📄 License
-
-[Your chosen license]
+```bash
+pytest tests/
+```
 
 ---
 
 ## 🤝 Contributing
 
 We welcome contributions! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
 
 ---
 
@@ -212,8 +344,17 @@ For questions, partnerships, or pilot program inquiries, please reach out to [yo
 
 ## 🙏 Acknowledgments
 
+- **dbNSFP**: Database for non-synonymous SNP functional predictions
+- **Anthropic Claude**: AI agent orchestration
+- **Streamlit**: Interactive web interface
+- **Hugging Face**: ML model hosting and inference
+
 Special thanks to all participants of MumbaiHacks 2025 who persevered through the challenges. Kudos to everyone who made it this far!
 
 ---
 
 **Making Precision Medicine Accessible Across India** 🇮🇳
+
+---
+
+**Note**: Ensure `search_dbNSFP49a.class` is present in both `ayugen/annotators/` and `data/dbnsfp/` directories for proper annotation functionality.
