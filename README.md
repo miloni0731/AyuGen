@@ -323,7 +323,7 @@ Our solution embodies the core principles of Agentic AI:
 
 Watch our comprehensive demo video showcasing AyuGen's capabilities:
 
-**[🎥 Watch Demo Video]((https://drive.google.com/drive/u/0/folders/1xKtHmvhOLFaHngd0XP9OpW-5OM5mU6Js))**
+**[🎥 Watch Demo Video](https://drive.google.com/drive/u/0/folders/1xKtHmvhOLFaHngd0XP9OpW-5OM5mU6Js)**
 
 <!-- Replace YOUR_VIDEO_LINK_HERE with your actual video link -->
 <!-- Examples:
