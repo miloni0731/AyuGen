@@ -4,6 +4,8 @@
 
 An Agentic AI Platform that transforms genetic variant annotation from a manual, hours-long process into an automated workflow completed in seconds.
 
+[![Demo Video](https://img.shields.io/badge/Demo-Video-blue)](#-demo)
+
 ---
 
 ## 🎯 Problem Statement
@@ -314,6 +316,29 @@ Our solution embodies the core principles of Agentic AI:
 - **Ananya Patel**
 - **Siddhi Shetty**
 - **Miloni Panchal**
+
+---
+
+## 🎬 Demo
+
+Watch our comprehensive demo video showcasing AyuGen's capabilities:
+
+**[🎥 Watch Demo Video]((https://drive.google.com/drive/u/0/folders/1xKtHmvhOLFaHngd0XP9OpW-5OM5mU6Js))**
+
+<!-- Replace YOUR_VIDEO_LINK_HERE with your actual video link -->
+<!-- Examples:
+- YouTube: https://www.youtube.com/watch?v=xxxxx
+- Google Drive: https://drive.google.com/file/d/xxxxx/view
+- Loom: https://www.loom.com/share/xxxxx
+- Vimeo: https://vimeo.com/xxxxx
+-->
+
+The demo includes:
+- Live variant annotation workflow
+- Multi-agent collaboration in action
+- Real-time confidence assessment and validation
+- Clinical report generation
+- Human-in-the-loop escalation demonstration
 
 ---
 
